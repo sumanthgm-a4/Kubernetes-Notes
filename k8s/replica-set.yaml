@@ -1,0 +1,22 @@
+apiVersion: apps/v1 
+kind: ReplicaSet
+metadata:
+  name: myapp-replicaset
+  labels:
+    app: myapp 
+spec:
+  selector:
+    matchLabels: 
+      env: production 
+  replicas: 3
+  template:       # Template from the ./nginx-pod.yaml file 
+    metadata:
+      name: myapp-pod
+      labels:
+        app: myapp
+        type: backend
+        env: production
+    spec:
+      containers:
+        - name: nginx-container
+          image: nginx:latest
