@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service 
+metadata:
+  name: backend 
+spec:
+  type: ClusterIP   # Default service type 
+  ports: 
+    - targetPort: 80
+      port: 80
+  selector:
+    env: production 
+    app: myapp 

@@ -9,6 +9,7 @@ spec:
   selector:
     matchLabels: 
       env: production 
+      app: myapp
   replicas: 3
   template: 
     metadata:
@@ -20,4 +21,4 @@ spec:
     spec:
       containers:
         - name: nginx-container
-          image: nginx:1.12-err
+          image: nginx:latest
