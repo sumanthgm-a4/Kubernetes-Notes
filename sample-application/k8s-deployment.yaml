@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment 
+metadata:
+  name: sample-application-deployment
+  labels:
+    name: sample-application-deployment
+    tier: backend
+spec:
+  template: 
+    metadata:
+      name: sample-application
+      labels:
+        name: sample-application
+        tier: backend
+    spec:
+      containers:
+        - name: sample-application-container 
+          image: sumanthgma4/sample-application:0.0.1-SNAPSHOT 
+  selector: 
+    matchLabels:
+      name: sample-application
+  replicas: 3
